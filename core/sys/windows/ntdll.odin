@@ -29,6 +29,23 @@ foreign ntdll_lib {
 		ReturnLength:             ^u32,
 	) -> u32 ---
 
+	NtQueryInformationThread :: proc(
+		ThreadHandle:            HANDLE,
+		ThreadInformationClass:  THREADINFOCLASS,
+		ThreadInformation:       PVOID,
+		ThreadInformationLength: ULONG,
+		ReturnLength:            PULONG,
+	) -> NTSTATUS ---
+
+	NtGetNextThread :: proc(
+		ProcessHandle:   HANDLE,
+		ThreadHandle:    HANDLE,
+		DesiredAccess:   ACCESS_MASK,
+		HandleAttributes: ULONG,
+		Flags:           ULONG,
+		NewThreadHandle: PHANDLE,
+	) -> NTSTATUS ---
+
 	NtQueryInformationFile :: proc(
 		FileHandle:           HANDLE,
 		IoStatusBlock:        PIO_STATUS_BLOCK,
@@ -110,6 +127,41 @@ PROCESS_INFO_CLASS :: enum c_int {
 	ProcessBreakOnTermination     = 29,
 	ProcessTelemetryIdInformation = 64,
 	ProcessSubsystemInformation   = 75,
+}
+
+THREADINFOCLASS :: enum c_int {
+	BasicInformation          = 0,
+	Times                     = 1,
+	Priority                  = 2,
+	BasePriority              = 3,
+	AffinityMask              = 4,
+	ImpersonationToken        = 5,
+	DescriptorTableEntry      = 6,
+	EnableAlignmentFaultFixup = 7,
+	EventPair_Reusable        = 8,
+	QuerySetWin32StartAddress = 9,
+	ZeroTlsCell               = 10,
+	PerformanceCount          = 11,
+	AmILastThread             = 12,
+	IdealProcessor            = 13,
+	PriorityBoost             = 14,
+	SetTlsArrayAddress        = 15,
+	IsIoPending               = 16,
+	HideFromDebugger          = 17,
+}
+
+CLIENT_ID :: struct {
+	UniqueProcess: HANDLE,
+	UniqueThread:  HANDLE,
+}
+
+THREAD_BASIC_INFORMATION :: struct {
+	ExitStatus:     NTSTATUS,
+	TebBaseAddress: PVOID,
+	ClientId:       CLIENT_ID,
+	AffinityMask:   KAFFINITY,
+	Priority:       LONG,
+	BasePriority:   LONG,
 }
 
 SL_RESTART_SCAN                :: 0x00000001 // The scan will start at the first entry in the directory. If this flag is not set, the scan will resume from where the last query ended.
