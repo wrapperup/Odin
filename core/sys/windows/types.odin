@@ -4309,6 +4309,132 @@ PROPVARIANT :: struct {
 	decVal: DECIMAL,
 }
 
+VARTYPE       :: USHORT
+VARIANT_BOOL  :: c_short
+VARIANT_TRUE  :: VARIANT_BOOL(-1)
+VARIANT_FALSE :: VARIANT_BOOL(0)
+DATE          :: f64
+CY            :: LONGLONG
+
+VARENUM :: enum USHORT {
+	EMPTY            = 0,
+	NULL             = 1,
+	I2               = 2,
+	I4               = 3,
+	R4               = 4,
+	R8               = 5,
+	CY               = 6,
+	DATE             = 7,
+	BSTR             = 8,
+	DISPATCH         = 9,
+	ERROR            = 10,
+	BOOL             = 11,
+	VARIANT          = 12,
+	UNKNOWN          = 13,
+	DECIMAL          = 14,
+	I1               = 16,
+	UI1              = 17,
+	UI2              = 18,
+	UI4              = 19,
+	I8               = 20,
+	UI8              = 21,
+	INT              = 22,
+	UINT             = 23,
+	VOID             = 24,
+	HRESULT          = 25,
+	PTR              = 26,
+	SAFEARRAY        = 27,
+	CARRAY           = 28,
+	USERDEFINED      = 29,
+	LPSTR            = 30,
+	LPWSTR           = 31,
+	RECORD           = 36,
+	INT_PTR          = 37,
+	UINT_PTR         = 38,
+	FILETIME         = 64,
+	BLOB             = 65,
+	STREAM           = 66,
+	STORAGE          = 67,
+	STREAMED_OBJECT  = 68,
+	STORED_OBJECT    = 69,
+	BLOB_OBJECT      = 70,
+	CF               = 71,
+	CLSID            = 72,
+	VERSIONED_STREAM = 73,
+	BSTR_BLOB        = 0x0fff,
+	VECTOR           = 0x1000,
+	ARRAY            = 0x2000,
+	BYREF            = 0x4000,
+	RESERVED         = 0x8000,
+	ILLEGAL          = 0xffff,
+	ILLEGALMASKED    = 0x0fff,
+	TYPEMASK         = 0x0fff,
+}
+
+VARIANT :: struct {
+	using _: struct #raw_union {
+		using _: struct {
+			vt:         VARTYPE,
+			wReserved1: WORD,
+			wReserved2: WORD,
+			wReserved3: WORD,
+			using _: struct #raw_union {
+				llVal:     LONGLONG,
+				lVal:      LONG,
+				bVal:      BYTE,
+				iVal:      SHORT,
+				fltVal:    f32,
+				dblVal:    f64,
+				boolVal:   VARIANT_BOOL,
+				scode:     SCODE,
+				cyVal:     CY,
+				date:      DATE,
+				bstrVal:   BSTR,
+				punkVal:   ^IUnknown,
+				pdispVal:  PVOID,
+				parray:    PVOID,
+				pbVal:     ^BYTE,
+				piVal:     ^SHORT,
+				plVal:     ^LONG,
+				pllVal:    ^LONGLONG,
+				pfltVal:   ^f32,
+				pdblVal:   ^f64,
+				pboolVal:  ^VARIANT_BOOL,
+				pscode:    ^SCODE,
+				pcyVal:    ^CY,
+				pdate:     ^DATE,
+				pbstrVal:  ^BSTR,
+				ppunkVal:  ^^IUnknown,
+				ppdispVal: ^PVOID,
+				pparray:   ^PVOID,
+				pvarVal:   ^VARIANT,
+				byref:     PVOID,
+				cVal:      CHAR,
+				uiVal:     USHORT,
+				ulVal:     ULONG,
+				ullVal:    ULONGLONG,
+				intVal:    INT,
+				uintVal:   UINT,
+				pdecVal:   ^DECIMAL,
+				pcVal:     ^CHAR,
+				puiVal:    ^USHORT,
+				pulVal:    ^ULONG,
+				pullVal:   ^ULONGLONG,
+				pintVal:   ^INT,
+				puintVal:  ^UINT,
+				using _: struct {
+					pvRecord: PVOID,
+					pRecInfo: PVOID,
+				},
+			},
+		},
+		decVal: DECIMAL,
+	},
+}
+LPVARIANT    :: ^VARIANT
+VARIANTARG   :: VARIANT
+LPVARIANTARG :: ^VARIANTARG
+
 SICHINT_DISPLAY                       :: 0
 SICHINT_ALLFIELDS                     :: -2147483648 // 0x80000000
 SICHINT_CANONICAL                     :: 0x10000000
